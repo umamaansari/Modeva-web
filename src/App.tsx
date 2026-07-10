@@ -14,6 +14,7 @@ import { WishlistDrawer } from "./components/WishlistDrawer";
 import { QuickViewModal } from "./components/QuickViewModal";
 import { AuthPage } from "./components/AuthPage";
 import { DashboardPage } from "./components/DashboardPage";
+import { CheckoutPage } from "./components/CheckoutPage";
 import type { Product } from "./services/products";
 
 // Custom cursor component
@@ -209,6 +210,15 @@ const AppContent: React.FC = () => {
                 transition={{ duration: 0.45 }}
               >
                 <DashboardPage />
+              </motion.div>
+            )}
+
+            {view === "checkout" && (
+              <motion.div key="checkout"
+                initial={pageInit} animate={pageIn} exit={pageOut}
+                transition={{ duration: 0.45 }}
+              >
+                <CheckoutPage />
               </motion.div>
             )}
 

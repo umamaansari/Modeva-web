@@ -12,7 +12,7 @@ export const CartDrawer: React.FC = () => {
     setIsCartOpen,
     aiRecommendations,
     addToCart,
-    triggerCheckout
+    setView
   } = useAppContext();
 
   const subtotal = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
@@ -170,7 +170,10 @@ export const CartDrawer: React.FC = () => {
                   <button
                     id="checkout-btn"
                     className="w-full bg-luxury-gold hover:bg-luxury-gold-light text-white py-3 rounded-lg flex items-center justify-center space-x-2 text-xs font-semibold tracking-luxury uppercase transition-all duration-300"
-                    onClick={triggerCheckout}
+                    onClick={() => {
+                      setIsCartOpen(false);
+                      setView("checkout");
+                    }}
                   >
                     <span>Proceed to Checkout</span>
                     <ArrowRight className="w-4 h-4" />

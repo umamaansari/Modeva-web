@@ -43,8 +43,8 @@ interface AppContextType {
   logout: () => void;
   
   // View State Routing
-  view: "home" | "auth" | "dashboard";
-  setView: (view: "home" | "auth" | "dashboard") => void;
+  view: "home" | "auth" | "dashboard" | "checkout";
+  setView: (view: "home" | "auth" | "dashboard" | "checkout") => void;
 
   // Simulated Checkout
   triggerCheckout: () => void;
@@ -53,7 +53,7 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [view, setView] = useState<"home" | "auth" | "dashboard">("home");
+  const [view, setView] = useState<"home" | "auth" | "dashboard" | "checkout">("home");
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<Product[]>([]);
   const [viewedHistory, setViewedHistory] = useState<string[]>([]);
